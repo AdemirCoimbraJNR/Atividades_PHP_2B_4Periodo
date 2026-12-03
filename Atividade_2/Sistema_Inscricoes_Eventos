@@ -1,0 +1,75 @@
+Missão da Noite — Sistema de Inscrição para Eventos
+Contexto do desafio
+A empresa EventTech, especializada na organização de eventos de tecnologia, está desenvolvendo um sistema para cadastrar participantes em seus workshops.
+Atualmente, as inscrições são realizadas manualmente, o que provoca problemas como nomes não preenchidos, e-mails inválidos e informações incorretas.
+Você foi contratado como desenvolvedor PHP para construir a primeira versão do formulário de inscrição.
+Seu desafio será desenvolver uma aplicação que receba os dados do participante, valide as informações e apresente mensagens de erro ou sucesso, conforme o preenchimento realizado.
+Missão 1 — Construção do formulário
+Crie um arquivo chamado inscricao.php.
+Nesse arquivo, desenvolva uma página HTML que apresente o título "Inscrição — Workshop EventTech".
+O formulário deverá solicitar as seguintes informações:
+Campo
+Tipo de entrada
+Regra
+Nome completo
+Texto
+Obrigatório
+E-mail
+Texto
+Deve ter formato válido
+Idade
+Número
+Maior ou igual a 16 anos
+Cidade
+Texto
+Obrigatório
+Curso desejado
+Seleção (select)
+Deve escolher um curso
+O campo de curso deverá apresentar três opções: Desenvolvimento Web, Banco de Dados e Inteligência Artificial. Inclua uma opção inicial sem curso selecionado.
+
+Missão 2 — Recebimento e tratamento dos dados
+Após construir o formulário, implemente a lógica PHP responsável pelo processamento das informações.
+O sistema deverá identificar se o formulário foi enviado utilizando o método POST.
+Quando o participante clicar no botão de inscrição, os valores deverão ser recebidos e armazenados em variáveis PHP.
+Antes de realizar qualquer validação, remova os espaços desnecessários do início e do final dos campos textuais.
+Atenção: lembre-se de que os nomes utilizados para recuperar os valores no PHP devem corresponder exatamente aos atributos name definidos no formulário HTML.
+Missão 3 — Regras de validação
+A EventTech definiu que inscrições incorretas não podem ser aceitas.
+Implemente as seguintes regras, respeitando a ordem apresentada:
+Caso o nome esteja vazio, apresente a mensagem: "O nome é obrigatório."
+Caso o e-mail não possua um formato válido, apresente: "Informe um e-mail válido."
+Caso a idade seja inferior a 16 anos ou inválida, apresente: "A idade mínima é 16 anos."
+Caso a cidade esteja vazia, apresente: "Informe a cidade."
+Caso nenhum curso tenha sido selecionado, apresente: "Selecione um curso."
+O sistema deverá utilizar estruturas condicionais if, elseif e else para controlar as validações.
+Se todas as informações estiverem corretas, apresente a mensagem:
+Inscrição realizada com sucesso!
+Missão 4 — Segurança e apresentação dos dados
+A EventTech também exige que os dados sejam apresentados de maneira segura.
+Utilize a função htmlspecialchars() para proteger os valores exibidos na página.
+Quando uma inscrição for realizada com sucesso, o sistema deverá mostrar o nome do participante, sua cidade e o curso escolhido.
+
+Missão 5 — Preservação dos dados
+Imagine que um participante preencheu todos os campos corretamente, mas digitou um e-mail inválido.
+Ao enviar o formulário, ele recebe uma mensagem de erro. Entretanto, todas as demais informações desaparecem.
+Para evitar esse problema, implemente um mecanismo que mantenha os valores digitados nos campos após o envio do formulário, inclusive quando ocorrer um erro de validação.
+Missão final — Testes do sistema
+Antes de considerar o projeto concluído, execute os testes abaixo e verifique se sua aplicação apresenta os resultados esperados.
+Checklist de testes: 
+Enviar o formulário com o nome vazio
+Esperado: Mensagem de nome obrigatório
+Informar um e-mail sem @
+Esperado: Mensagem de e-mail inválido
+Informar idade igual a 15
+Esperado: Mensagem de idade mínima
+Deixar a cidade vazia
+Esperado: Mensagem de cidade obrigatória
+Não selecionar nenhum curso
+Esperado: Mensagem para selecionar o curso
+Preencher todos os campos corretamente
+Esperado: Mensagem de inscrição realizada
+Enviar um formulário com erro
+Esperado: Os demais valores continuam preenchidos
+Requisitos obrigatórios
+O projeto deverá utilizar os seguintes recursos estudados em sala: $_POST, trim(), filter_var(), FILTER_VALIDATE_EMAIL, htmlspecialchars(), ENT_QUOTES, estruturas if/elseif/else e o operador ??.
